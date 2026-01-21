@@ -1,0 +1,29 @@
+photos:
+  library_path: ~/Pictures/Photos Library.photoslibrary
+
+backup:
+  chunk_size_gb: 1
+  compression: gzip  # or zstd
+  temp_dir: ~/.photos_archive_temp
+  cleanup_temp: true  # Clean up temp files after upload
+
+aws:
+  profile: default
+  region: us-east-1
+  bucket: my-photos-archive
+  prefix: backups/
+  storage_class: DEEP_ARCHIVE  # or STANDARD, GLACIER, or lifecycle
+  encryption: AES256
+
+manifest:
+  format: json
+  store_in_s3: true
+  local_path: ~/.photos_archive_manifests
+
+state:
+  file: ~/.photos_archive_state.json
+  store_in_s3: false  # Optional: sync state to S3 for multi-machine access
+
+logging:
+  level: INFO
+  file: ~/.photos_archive.log

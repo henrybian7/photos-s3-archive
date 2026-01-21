@@ -1,0 +1,26 @@
+{
+  "Rules": [
+    {
+      "Id": "TransitionToGlacier",
+      "Status": "Enabled",
+      "Prefix": "backups/",
+      "Transitions": [
+        {
+          "Days": 30,
+          "StorageClass": "GLACIER"
+        }
+      ]
+    },
+    {
+      "Id": "TransitionToDeepArchive",
+      "Status": "Enabled",
+      "Prefix": "backups/",
+      "Transitions": [
+        {
+          "Days": 90,
+          "StorageClass": "DEEP_ARCHIVE"
+        }
+      ]
+    }
+  ]
+}

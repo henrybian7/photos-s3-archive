@@ -1,0 +1,10 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include QUICKSTART.md
+include requirements.txt
+include config.example.yaml
+include pytest.ini
+recursive-include scripts *
+recursive-include tests *
