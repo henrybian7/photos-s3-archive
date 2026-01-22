@@ -318,6 +318,23 @@ Or manually:
 aws s3 mb s3://your-bucket-name --region us-east-1
 ```
 
+### Lifecycle Policies (Optional)
+
+**⚠️ Important:** The lifecycle policy in `scripts/lifecycle_policy.json` is **optional** and only applies if you upload to `STANDARD` storage class first.
+
+- If you configure the tool to upload directly to `GLACIER` or `DEEP_ARCHIVE`, the lifecycle policy will **not** apply
+- The lifecycle policy transitions objects from STANDARD → GLACIER (30 days) → DEEP_ARCHIVE (90 days)
+- This is useful if you want to start with STANDARD for quick access, then automatically optimize costs over time
+
+**To apply lifecycle policy** (only if using STANDARD storage class):
+```bash
+aws s3api put-bucket-lifecycle-configuration \
+  --bucket your-bucket-name \
+  --lifecycle-configuration file://scripts/lifecycle_policy.json
+```
+
+See `scripts/README.md` for more details.
+
 ## How It Works
 
 1. **Snapshot Creation**: Each backup creates a complete snapshot with a unique timestamp-based ID

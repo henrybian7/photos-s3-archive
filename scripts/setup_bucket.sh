@@ -33,6 +33,13 @@ aws s3api put-public-access-block \
     --public-access-block-configuration \
     "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
 
+echo ""
 echo "Bucket setup complete!"
 echo "Bucket name: $BUCKET_NAME"
 echo "Region: $REGION"
+echo ""
+echo "Optional: Apply lifecycle policy for automatic transitions"
+echo "  (Only use if uploading to STANDARD storage class)"
+echo "  aws s3api put-bucket-lifecycle-configuration \\"
+echo "    --bucket $BUCKET_NAME \\"
+echo "    --lifecycle-configuration file://scripts/lifecycle_policy.json"
